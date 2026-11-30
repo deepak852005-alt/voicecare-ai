@@ -1,0 +1,15 @@
+
+services:
+  voicecare:
+    build: .
+    container_name: voicecare-ai
+    ports:
+      - "5000:5000"
+    environment:
+      DB_PATH: /data/voicecare.db
+    volumes:
+      - voicecare_data:/data
+    restart: unless-stopped
+
+volumes:
+  voicecare_data:

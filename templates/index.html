@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceCare AI | Healthcare for Everyone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/">💙 VoiceCare<span>AI</span></a>
+    <span class="tagline">Your clinic. Your language. Just speak.</span>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow">SMART HEALTHCARE ASSISTANT</span>
+            <h1>Healthcare is just a <span>conversation</span> away.</h1>
+            <p>Book your doctor appointment using your voice. Speak naturally in Tamil or English.</p>
+        </div>
+        <div class="hero-icon">🩺</div>
+    </section>
+
+    <section class="assistant card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">VOICE ASSISTANT</span>
+                <h2>Talk to VoiceCare</h2>
+            </div>
+            <span class="online"><i></i> Online</span>
+        </div>
+
+        <label for="language">Choose your language</label>
+        <select id="language">
+            <option value="en-IN">English (India)</option>
+            <option value="ta-IN">தமிழ் (Tamil)</option>
+            <option value="hi-IN">हिन्दी (Hindi)</option>
+        </select>
+
+        <div class="voice-area">
+            <button id="micButton" class="mic-button" type="button" aria-label="Start voice recognition">
+                🎙️
+            </button>
+            <p id="voiceStatus">Tap the microphone and start speaking</p>
+            <div id="transcript" class="transcript">Your voice message will appear here...</div>
+        </div>
+
+        <div class="assistant-message">
+            <strong>VoiceCare Assistant</strong>
+            <p id="assistantMessage">Vanakkam! Welcome to VoiceCare. How can I help you book a doctor appointment today?</p>
+        </div>
+    </section>
+
+    <section class="card booking">
+        <span class="eyebrow">APPOINTMENT BOOKING</span>
+        <h2>Book your appointment</h2>
+
+        <form id="bookingForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="patientName">Patient name</label>
+                    <input id="patientName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="field">
+                    <label for="phone">Mobile number</label>
+                    <input id="phone" type="tel" maxlength="10" required placeholder="10-digit mobile number">
+                </div>
+
+                <div class="field">
+                    <label for="doctor">Select doctor</label>
+                    <select id="doctor" required>
+                        <option value="">Choose a doctor</option>
+                        <option value="Dr. Arun Kumar">Dr. Arun Kumar – General Physician</option>
+                        <option value="Dr. Priya Sharma">Dr. Priya Sharma – Dentist</option>
+                        <option value="Dr. Rahul Mehta">Dr. Rahul Mehta – Cardiologist</option>
+                        <option value="Dr. Meena Raj">Dr. Meena Raj – Pediatrician</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="specialty">Specialty</label>
+                    <select id="specialty" required>
+                        <option value="">Choose specialty</option>
+                        <option>General Physician</option>
+                        <option>Dentist</option>
+                        <option>Cardiologist</option>
+                        <option>Pediatrician</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="date">Appointment date</label>
+                    <input id="date" type="date" required>
+                </div>
+
+                <div class="field">
+                    <label for="time">Appointment time</label>
+                    <select id="time" required>
+                        <option value="">Choose time</option>
+                        <option>09:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="primary-button" type="submit">Confirm appointment →</button>
+        </form>
+        <div id="bookingResult" aria-live="polite"></div>
+    </section>
+
+    <section class="card appointments">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR BOOKINGS</span>
+                <h2>Appointment records</h2>
+            </div>
+            <button id="refreshButton" class="secondary-button" type="button">Refresh</button>
+        </div>
+        <div id="appointmentList">Loading appointments...</div>
+    </section>
+</main>
+
+<footer>© 2026 VoiceCare AI · HackOS Build for Bharat Prototype</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
